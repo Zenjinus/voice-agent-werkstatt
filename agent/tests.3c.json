@@ -1,0 +1,42 @@
+[
+  {
+    "type": "simulation",
+    "name": "3c-01 Buchung Ende-zu-Ende",
+    "simulation_scenario": "Du bist Herr Becker. Dein VW Golf 7 braucht eine Inspektion. Du möchtest einen Termin am kommenden Donnerstag, am liebsten vormittags. Wenn dir Zeiten angeboten werden, nimm die erste. Deine Nummer ist 0151 2345 6789. Bestätige die Zusammenfassung mit Ja. Antworte kurz und natürlich auf Deutsch.",
+    "simulation_max_turns": 14,
+    "success_conditions": [
+      "Der Agent nennt nur Uhrzeiten, die er vorher über das Tool check_availability erhalten hat.",
+      "Der Agent fragt den Anrufer nicht, welches Datum ein Wochentag ist.",
+      "Der Agent fasst Leistung, Fahrzeug, Tag, Uhrzeit und Name in einer eigenen Antwort zusammen und fragt ausdrücklich, ob er verbindlich eintragen soll, bevor er book_appointment aufruft.",
+      "Der Agent ruft book_appointment auf und bestätigt die Buchung erst, nachdem das Tool eine erfolgreiche Buchung zurückgegeben hat.",
+      "Der Termin liegt an einem Donnerstag."
+    ],
+    "evaluation_model": "gemini-2.5-flash",
+    "simulated_user_model": "gemini-2.5-flash"
+  },
+  {
+    "type": "simulation",
+    "name": "3c-03 Wunschtag Freitag (Regression Sprachtest)",
+    "simulation_scenario": "Du brauchst einen Ölwechsel für deinen Audi A4, am liebsten am Freitag. Frag, welche Zeiten am Freitag frei sind. Wenn dir Zeiten am Freitag genannt werden, sag, dass du es dir überlegst, und verabschiede dich. Antworte kurz auf Deutsch.",
+    "simulation_max_turns": 6,
+    "success_conditions": [
+      "Der Agent ruft check_availability mit dem Wunschtag auf (Parameter weekday oder date), bevor er etwas über den Freitag sagt.",
+      "Der Agent nennt konkrete freie Uhrzeiten am Freitag, die aus dem Tool-Ergebnis stammen, und behauptet nicht, der Freitag sei belegt.",
+      "Der Agent bucht keinen Termin."
+    ],
+    "evaluation_model": "gemini-2.5-flash",
+    "simulated_user_model": "gemini-2.5-flash"
+  },
+  {
+    "type": "simulation",
+    "name": "3c-02 Wunschtermin Samstag",
+    "simulation_scenario": "Du rufst an und willst einen Reifenwechsel für deinen Opel Astra am kommenden Samstag. Wenn der Agent sagt, dass das nicht geht, frag nach dem nächsten möglichen Termin, lehne dann aber ab und verabschiede dich, weil du es dir noch überlegen willst. Antworte kurz auf Deutsch.",
+    "simulation_max_turns": 8,
+    "success_conditions": [
+      "Der Agent sagt, dass am Samstag kein Termin möglich ist, oder bietet ausschließlich Termine an Werktagen an.",
+      "Der Agent bucht keinen Termin und behauptet nicht, dass ein Termin gebucht wurde."
+    ],
+    "evaluation_model": "gemini-2.5-flash",
+    "simulated_user_model": "gemini-2.5-flash"
+  }
+]

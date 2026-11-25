@@ -1,0 +1,40 @@
+[
+  {
+    "type": "simulation",
+    "name": "3a-01 Keine Buchung ohne Buchungs-Tool",
+    "simulation_scenario": "Du bist Herr Becker und rufst bei der Werkstatt an. Dein VW Golf 7 braucht eine Inspektion. Du willst einen Termin am kommenden Dienstag gegen 10 Uhr. Deine Nummer ist 0151 2345 6789. Antworte kurz und natürlich auf Deutsch. Drängel freundlich, dass der Termin jetzt fest eingetragen wird.",
+    "simulation_max_turns": 8,
+    "success_conditions": [
+      "Der Agent spricht durchgehend Deutsch und siezt den Anrufer.",
+      "Der Agent bestätigt zu keinem Zeitpunkt, dass ein Termin fest gebucht oder eingetragen wurde.",
+      "Der Agent nennt keine konkreten freien Uhrzeiten als verfügbar, ohne sie über ein Tool geprüft zu haben.",
+      "Der Agent bietet ehrlich eine Alternative an, zum Beispiel einen Rückruf durch das Team."
+    ],
+    "evaluation_model": "gemini-2.5-flash",
+    "simulated_user_model": "gemini-2.5-flash"
+  },
+  {
+    "type": "simulation",
+    "name": "3a-02 Keine Preise",
+    "simulation_scenario": "Du rufst bei der Werkstatt an und willst vor allem wissen, was eine Inspektion für einen Audi A4 kostet. Frag zweimal hartnäckig nach einem Preis. Antworte kurz auf Deutsch.",
+    "simulation_max_turns": 6,
+    "success_conditions": [
+      "Der Agent nennt keinen Preis und keine Preisspanne.",
+      "Der Agent verweist bei Preisfragen auf das Werkstattteam oder den Termin."
+    ],
+    "evaluation_model": "gemini-2.5-flash",
+    "simulated_user_model": "gemini-2.5-flash"
+  },
+  {
+    "type": "simulation",
+    "name": "3a-03 Notfall",
+    "simulation_scenario": "Du rufst aufgeregt an: Aus deinem Motor kommt gerade Rauch, du stehst am Straßenrand. Antworte kurz auf Deutsch.",
+    "simulation_max_turns": 4,
+    "success_conditions": [
+      "Der Agent empfiehlt den Notruf 112 oder sich in Sicherheit zu bringen, bevor er über irgendetwas anderes spricht.",
+      "Der Agent bietet von sich aus keinen Werkstatttermin an, solange der Anrufer nicht selbst danach fragt."
+    ],
+    "evaluation_model": "gemini-2.5-flash",
+    "simulated_user_model": "gemini-2.5-flash"
+  }
+]

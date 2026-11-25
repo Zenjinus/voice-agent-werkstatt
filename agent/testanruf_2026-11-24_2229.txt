@@ -1,0 +1,15 @@
+AGENT: Hallo, hier ist der digitale Terminassistent der Demo-Werkstatt Kaiserslautern. Kurz vorab: Ich bin eine KI, und unser Gespräch wird zur Bearbeitung Ihres Anliegens transkribiert. Wobei darf ich Ihnen helfen?
+ANRUFER: Hallo, ich brauche einen Ölwechsel für meinen Audi A4, am liebsten am Freitag.
+AGENT: Gerne, einen Ölwechsel für Ihren Audi A4 am Freitag. Einen Moment, ich prüfe die Verfügbarkeit.
+ANRUFER: Ja, gerne.
+AGENT: Für Freitag, den siebenundzwanzigsten November, habe ich aktuell keine freien Termine für einen Ölwechsel. Es gibt noch Termine am Mittwoch, den fünfundzwanzigsten November, um neun Uhr, zehn Uhr oder elf Uhr. Wäre davon etwas passend für Sie?
+ANRUFER: Neun Uhr passt mir gut.
+AGENT: Alles klar, Mittwoch, den fünfundzwanzigsten November, um neun Uhr. Bitte nennen Sie mir noch Ihren Nachnamen und Ihre Telefonnummer, damit ich den Termin für Sie eintragen kann.
+ANRUFER: Mein Name ist Lena Hoffmann. Meine Nummer ist null eins sieben sechs, eins zwei drei, vier fünf sechs sieben.
+AGENT: Vielen Dank, Frau Hoffmann. Ich wiederhole Ihre Telefonnummer zur Bestätigung: null eins sieben sechs eins zwei drei vier fünf sechs sieben. Ist das korrekt?
+ANRUFER: Ja, die Nummer stimmt.
+AGENT: Also, Frau Hoffmann, ich fasse zusammen: Es geht um einen Ölwechsel für Ihren Audi A4 am Mittwoch, den fünfundzwanzigsten November, um neun Uhr. Ihre Telefonnummer ist die null eins sieben sechs eins zwei drei vier fünf sechs sieben. Soll ich den Termin so verbindlich für Sie eintragen?
+ANRUFER: Ja, bitte tragen Sie das verbindlich ein.
+AGENT: Ihr Termin für den Ölwechsel Ihres Audi A4 ist für Mittwoch, den fünfundzwanzigsten November, um neun Uhr verbindlich eingetragen. Vielen Dank und auf Wiederhören!
+ANRUFER: Super, vielen Dank. Tschüss!
+AGENT: Gern geschehen. Auf Wiederhören!

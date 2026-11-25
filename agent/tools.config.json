@@ -1,0 +1,65 @@
+[
+  {
+    "type": "webhook",
+    "name": "check_availability",
+    "description": "Prüft freie Werkstatttermine im Kalender. Immer aufrufen, bevor du über Zeiten sprichst. Hat der Anrufer einen Wunschtag genannt, IMMER mit weekday oder date aufrufen. Liefert today, wunschtag, wunschtag_frei (true/false) und bis zu drei freie Zeiten (slots, jeweils start und label). Über die Verfügbarkeit eines Tages nur sprechen, wenn genau dieser Tag als wunschtag zurückkam. Bei ok:false die Meldung im Feld error beachten.",
+    "response_timeout_secs": 10,
+    "api_schema": {
+      "url": "${BACKEND_URL}/api/voice-agent/tools/check-availability",
+      "method": "POST",
+      "request_headers": { "x-voice-agent-secret": { "secret_id": "${VOICE_AGENT_SECRET_ID}" } },
+      "request_body_schema": {
+        "type": "object",
+        "description": "Anfrage nach freien Terminen",
+        "required": ["service"],
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": ["inspektion", "oelwechsel", "reifenwechsel", "diagnose", "bremsen"],
+            "description": "Leistung. Andere Anliegen als diagnose."
+          },
+          "weekday": {
+            "type": "string",
+            "enum": ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"],
+            "description": "Nennt der Anrufer einen Wochentag (z. B. 'am Freitag', 'kommenden Dienstag'), hier den Wochentag übergeben. Das System rechnet das Datum selbst aus."
+          },
+          "date": {
+            "type": "string",
+            "description": "Nur wenn der Anrufer ein konkretes Datum nennt (z. B. 'am 3. Dezember'): Format YYYY-MM-DD, Jahr aus today. Sonst weglassen."
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "webhook",
+    "name": "book_appointment",
+    "description": "Bucht einen Werkstatttermin verbindlich. Nur aufrufen, nachdem du alles zusammengefasst und der Anrufer ausdrücklich Ja gesagt hat. Nur eine Antwort mit ok:true und booked:true bedeutet, dass der Termin gebucht ist. Bei ok:false die Meldung im Feld error dem Anrufer erklären.",
+    "response_timeout_secs": 15,
+    "api_schema": {
+      "url": "${BACKEND_URL}/api/voice-agent/tools/book-appointment",
+      "method": "POST",
+      "request_headers": { "x-voice-agent-secret": { "secret_id": "${VOICE_AGENT_SECRET_ID}" } },
+      "request_body_schema": {
+        "type": "object",
+        "description": "Verbindliche Terminbuchung",
+        "required": ["service", "start", "name", "phone", "vehicle", "conversation_id"],
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": ["inspektion", "oelwechsel", "reifenwechsel", "diagnose", "bremsen"],
+            "description": "Leistung, wie bei check_availability."
+          },
+          "start": {
+            "type": "string",
+            "description": "Startzeit exakt so, wie sie im Feld start eines Slots aus check_availability stand. Nicht selbst bilden."
+          },
+          "name": { "type": "string", "description": "Nachname oder vollständiger Name des Anrufers." },
+          "phone": { "type": "string", "description": "Rückrufnummer, nur Ziffern, vom Anrufer bestätigt." },
+          "vehicle": { "type": "string", "description": "Fahrzeug, Marke und Modell, z. B. VW Golf 7." },
+          "conversation_id": { "type": "string", "dynamic_variable": "system__conversation_id" }
+        }
+      }
+    }
+  }
+]
